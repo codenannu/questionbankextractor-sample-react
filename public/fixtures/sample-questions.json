@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "document": {
+    "fileName": "sample-questions.json",
+    "sourceFormat": "docx",
+    "language": ["en"]
+  },
+  "questions": [
+    {
+      "no": 1,
+      "type": "scq",
+      "value": "<p>If \\(a + b = 10\\) and \\(a - b = 4\\), then \\(a\\) equals:</p>",
+      "options": [
+        { "prompt": "a", "value": "<p>3</p>", "iscorrect": false },
+        { "prompt": "b", "value": "<p>5</p>", "iscorrect": false },
+        { "prompt": "c", "value": "<p>7</p>", "iscorrect": true },
+        { "prompt": "d", "value": "<p>14</p>", "iscorrect": false }
+      ],
+      "answers": ["c"],
+      "solutions": "<p>Add the equations: \\(2a = 14\\) so \\(a = 7\\).</p>"
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "value": "<p>Which of the following are prime numbers?</p>",
+      "options": [
+        { "prompt": "a", "value": "<p>2</p>", "iscorrect": true },
+        { "prompt": "b", "value": "<p>4</p>", "iscorrect": false },
+        { "prompt": "c", "value": "<p>5</p>", "iscorrect": true },
+        { "prompt": "d", "value": "<p>9</p>", "iscorrect": false }
+      ],
+      "answers": ["a", "c"],
+      "solutions": "<p>2 and 5 are prime; 4 and 9 are composite.</p>"
+    },
+    {
+      "no": 3,
+      "type": "numeric",
+      "value": "<p>Compute \\(3^2 + 4^2\\).</p>",
+      "options": [],
+      "answers": [],
+      "solutions": "<p>\\(9 + 16 = 25\\).</p>",
+      "numericAnswer": { "value": 25, "tolerance": 0 }
+    }
+  ],
+  "media": [],
+  "charts": [],
+  "processing": {
+    "status": "completed",
+    "totalQuestions": 3,
+    "successfulQuestions": 3,
+    "failedQuestions": 0,
+    "warnings": 0
+  }
+}
