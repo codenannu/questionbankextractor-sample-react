@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  QUESTION_SCHEMA_VERSION,
   safeParseQuestionDocument,
   type Question,
   type QuestionDocument,
 } from '@codenkay/questionbankextractor-question-schema';
 import { QuestionCard } from './components/QuestionCard';
-import { PACKAGE_MATRIX } from './shared/versions';
+import { PACKAGE_MATRIX, SAMPLE_PINNED } from './shared/versions';
 
 type LoadState =
   | { kind: 'loading' }
@@ -76,8 +77,10 @@ export default function App() {
       <header>
         <h1>Question Bank Extractor — React sample</h1>
         <p>
-          Standalone Vite + React playground that validates and renders Studio{' '}
-          <code>Question JSON</code> with MathJax and Studio paragraph spacing.
+          Standalone Vite + React playground. Installs{' '}
+          <code>@codenkay/questionbankextractor-question-schema</code> from{' '}
+          <strong>npm</strong>, validates Studio Question JSON, and renders with
+          MathJax + Studio <code>.q-html</code> spacing.
         </p>
       </header>
 
@@ -102,7 +105,7 @@ export default function App() {
         {state.kind === 'ok' && (
           <span className="status ok">
             Valid · {state.doc.questions.length} question(s) · schema{' '}
-            {state.doc.schemaVersion}
+            {state.doc.schemaVersion} (pkg {QUESTION_SCHEMA_VERSION})
           </span>
         )}
         {state.kind === 'error' && <span className="status error">{state.message}</span>}
@@ -113,10 +116,40 @@ export default function App() {
           <QuestionCard key={q.no} question={q} showSolution={showSolutions} />
         ))}
 
+      <section className="pkg-panel" aria-label="Package catalog">
+        <h2>SDK packages</h2>
+        <p className="pkg-note">
+          Pinned in this sample:{' '}
+          {SAMPLE_PINNED.map((p) => `${p.name}@^${p.version}`).join(', ')}.
+          Other packages are for Studio / portal-api (Node), not this browser demo.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Version</th>
+              <th>Used here</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PACKAGE_MATRIX.map((p) => (
+              <tr key={p.name}>
+                <td>
+                  <code>{p.name}</code>
+                </td>
+                <td>{p.version}</td>
+                <td>{p.usedInSample ? 'Yes' : 'No'}</td>
+                <td>{p.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
       <footer>
-        Packages: {PACKAGE_MATRIX.map((p) => `${p.name}@${p.version}`).join(' · ')}. After
-        first npm publish, replace the local <code>file:</code> dependency with the published
-        version. Studio UI remains at localhost:5174; this sample uses <strong>5175</strong>.
+        Port <strong>5175</strong> · Studio UI 5174 · Studio API 3150 · npm scope{' '}
+        <code>@codenkay/questionbankextractor-*</code>
       </footer>
     </div>
   );
